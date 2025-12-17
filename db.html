@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>علاء الصلوي | Alaa Al-Salwi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            100: '#F9F1D8',
+                            300: '#EAD092',
+                            500: '#D4AF37', // Classic Gold
+                            700: '#AA8C2C',
+                            900: '#554616',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1c1c1c',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "radial-gradient(circle at center, #1a1a1a 0%, #000000 100%)",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37; 
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to right, #F9F1D8, #D4AF37, #AA8C2C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 border-2 border-gold-500 rounded-full flex items-center justify-center text-gold-500 font-bold text-xl">
+                        ع
+                    </div>
+                    <span class="font-bold text-2xl tracking-wide text-white">علاء <span class="text-gold-500">الصلوي</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="#home" class="text-gray-300 hover:text-gold-500 transition-colors text-sm font-semibold tracking-wide py-2">الرئيسية</a>
+                    <a href="#about" class="text-gray-300 hover:text-gold-500 transition-colors text-sm font-semibold tracking-wide py-2">من أنا</a>
+                    <a href="#services" class="text-gray-300 hover:text-gold-500 transition-colors text-sm font-semibold tracking-wide py-2">خدماتي</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-gold-500 transition-colors text-sm font-semibold tracking-wide py-2">أعمالي</a>
+                    <a href="#contact" class="px-5 py-2 border border-gold-500 text-gold-500 rounded-full hover:bg-gold-500 hover:text-black transition-all duration-300 text-sm font-bold">اتصل بي</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-t border-gray-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-white hover:text-gold-500">الرئيسية</a>
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold-500">من أنا</a>
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold-500">خدماتي</a>
+                <a href="#portfolio" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-gold-500">أعمالي</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gold-500 font-bold">اتصل بي</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center bg-hero-pattern overflow-hidden pt-16">
+        <!-- Abstract Background Shapes -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-[100px] animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-900/20 rounded-full blur-[80px]"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 fade-in-section">
+            <span class="text-gold-500 text-sm md:text-base font-bold tracking-[0.2em] uppercase mb-4 block">مرحباً بك في عالمي</span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
+                أنا <span class="gold-gradient-text">علاء الصلوي</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 font-light leading-relaxed">
+                أحول الأفكار المعقدة إلى تجارب رقمية <span class="text-white font-semibold">استثنائية</span>. 
+                مصمم ومطور يسعى للكمال في كل بكسل.
+            </p>
+            
+            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="px-8 py-4 bg-gold-500 text-black font-bold rounded-none hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                    ابدأ مشروعك
+                </a>
+                <a href="#portfolio" class="px-8 py-4 border border-gray-600 text-white font-semibold rounded-none hover:border-gold-500 hover:text-gold-500 transition-all duration-300">
+                    تصفح أعمالي
+                </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="mt-12 flex justify-center space-x-6 space-x-reverse text-gray-400">
+                <a href="#" class="hover:text-gold-500 transition-colors transform hover:-translate-y-1"><i class="fab fa-twitter text-2xl"></i></a>
+                <a href="#" class="hover:text-gold-500 transition-colors transform hover:-translate-y-1"><i class="fab fa-linkedin text-2xl"></i></a>
+                <a href="#" class="hover:text-gold-500 transition-colors transform hover:-translate-y-1"><i class="fab fa-instagram text-2xl"></i></a>
+                <a href="#" class="hover:text-gold-500 transition-colors transform hover:-translate-y-1"><i class="fab fa-github text-2xl"></i></a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-gray-500 hover:text-gold-500 transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="border-y border-gray-900 bg-dark-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="fade-in-section">
+                <h3 class="text-3xl font-bold text-white">+5</h3>
+                <p class="text-gold-500 text-sm mt-1">سنوات خبرة</p>
+            </div>
+            <div class="fade-in-section">
+                <h3 class="text-3xl font-bold text-white">+40</h3>
+                <p class="text-gold-500 text-sm mt-1">مشروع ناجح</p>
+            </div>
+            <div class="fade-in-section">
+                <h3 class="text-3xl font-bold text-white">+25</h3>
+                <p class="text-gold-500 text-sm mt-1">عميل سعيد</p>
+            </div>
+            <div class="fade-in-section">
+                <h3 class="text-3xl font-bold text-white">24/7</h3>
+                <p class="text-gold-500 text-sm mt-1">دعم فني</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Image/Visual -->
+                <div class="relative fade-in-section">
+                    <div class="absolute -top-4 -right-4 w-24 h-24 border-t-2 border-r-2 border-gold-500"></div>
+                    <div class="absolute -bottom-4 -left-4 w-24 h-24 border-b-2 border-l-2 border-gold-500"></div>
+                    <div class="w-full h-[500px] bg-dark-800 rounded-sm overflow-hidden relative group">
+                        <!-- Placeholder for User Image -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             alt="Alaa Al-Salwi" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80"></div>
+                    </div>
+                </div>
+
+                <!-- Text -->
+                <div class="fade-in-section">
+                    <h2 class="text-gold-500 font-bold tracking-widest text-sm mb-2">/ من أنا</h2>
+                    <h3 class="text-4xl font-bold text-white mb-6">شغف بالتفاصيل، التزام بالجودة.</h3>
+                    <p class="text-gray-400 text-lg leading-loose mb-6">
+                        اسمي علاء الصلوي، متخصص في بناء الهويات الرقمية وتطوير واجهات المستخدم. أؤمن أن التصميم ليس مجرد شكل، بل هو وسيلة لحل المشكلات وترك انطباع دائم.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-loose mb-8">
+                        أجمع بين الحس الفني والخبرة التقنية لتقديم حلول مبتكرة تناسب تطلعات عملائي وتساعدهم على التميز في سوق العمل المزدحم.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold-500"></i>
+                            <span class="text-gray-300">تصميم واجهات UX/UI</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold-500"></i>
+                            <span class="text-gray-300">تطوير مواقع (Front-end)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold-500"></i>
+                            <span class="text-gray-300">إدارة العلامة التجارية</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-gold-500"></i>
+                            <span class="text-gray-300">استشارات تقنية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-dark-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-gold-500 font-bold tracking-widest text-sm mb-2">/ خدماتي</h2>
+                <h3 class="text-4xl font-bold text-white">ماذا أقدم لك؟</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-dark-900 p-10 border border-gray-800 card-hover transition-all duration-300 fade-in-section">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-full flex items-center justify-center mb-6 text-gold-500">
+                        <i class="fas fa-laptop-code text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-4">تطوير المواقع</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        بناء مواقع الكترونية متكاملة، سريعة، وآمنة باستخدام أحدث التقنيات لضمان أفضل أداء.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-dark-900 p-10 border border-gray-800 card-hover transition-all duration-300 fade-in-section" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-full flex items-center justify-center mb-6 text-gold-500">
+                        <i class="fas fa-paint-brush text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-4">تصميم UI/UX</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        تصميم واجهات مستخدم عصرية تركز على تجربة المستخدم وسهولة الاستخدام والجمال البصري.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-dark-900 p-10 border border-gray-800 card-hover transition-all duration-300 fade-in-section" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-gold-500/10 rounded-full flex items-center justify-center mb-6 text-gold-500">
+                        <i class="fas fa-rocket text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-4">الهوية البصرية</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        صناعة شعارات وهويات بصرية تعكس قيم علامتك التجارية وتجعلها لا تُنسى في ذهن العميل.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 fade-in-section">
+                <div>
+                    <h2 class="text-gold-500 font-bold tracking-widest text-sm mb-2">/ معرض الأعمال</h2>
+                    <h3 class="text-4xl font-bold text-white">أحدث المشاريع</h3>
+                </div>
+                <a href="#" class="hidden md:inline-block text-gray-400 hover:text-gold-500 border-b border-gold-500/30 pb-1 transition-colors mt-4 md:mt-0">مشاهدة الكل <i class="fas fa-arrow-left mr-2"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="group relative overflow-hidden cursor-pointer fade-in-section">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col justify-center items-center text-center p-6">
+                        <h4 class="text-2xl font-bold text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">مشروع التجارة الإلكترونية</h4>
+                        <p class="text-gold-500 mb-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">تصميم وتطوير</p>
+                        <span class="border border-white/30 text-white px-4 py-2 text-sm hover:bg-white hover:text-black transition-colors transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">عرض التفاصيل</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 1" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative overflow-hidden cursor-pointer fade-in-section">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col justify-center items-center text-center p-6">
+                        <h4 class="text-2xl font-bold text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">تطبيق الموبايل الفاخر</h4>
+                        <p class="text-gold-500 mb-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">UI/UX Design</p>
+                        <span class="border border-white/30 text-white px-4 py-2 text-sm hover:bg-white hover:text-black transition-colors transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">عرض التفاصيل</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1555421689-4917475181f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 2" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                 <a href="#" class="inline-block text-gray-400 hover:text-gold-500 border-b border-gold-500/30 pb-1 transition-colors">مشاهدة الكل <i class="fas fa-arrow-left mr-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-dark-800 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-dark-900 border border-gray-800 p-8 md:p-12 shadow-2xl fade-in-section">
+                <div class="text-center mb-10">
+                    <h2 class="text-gold-500 font-bold tracking-widest text-sm mb-2">/ تواصل معي</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-4">هل لديك مشروع في ذهنك؟</h3>
+                    <p class="text-gray-400">دعنا نحول فكرتك إلى واقع ملموس. أنا متاح للعمل الحر.</p>
+                </div>
+
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('شكراً لتواصلك، سيتم الرد عليك قريباً!');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="relative">
+                            <input type="text" class="w-full bg-transparent border-b border-gray-700 text-white px-2 py-3 focus:outline-none focus:border-gold-500 transition-colors peer" placeholder=" " required>
+                            <label class="absolute right-2 top-3 text-gray-500 text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-gold-500 peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-xs">الاسم الكريم</label>
+                        </div>
+                        <div class="relative">
+                            <input type="email" class="w-full bg-transparent border-b border-gray-700 text-white px-2 py-3 focus:outline-none focus:border-gold-500 transition-colors peer" placeholder=" " required>
+                            <label class="absolute right-2 top-3 text-gray-500 text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-gold-500 peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-xs">البريد الإلكتروني</label>
+                        </div>
+                    </div>
+                    
+                    <div class="relative mt-8">
+                        <textarea rows="4" class="w-full bg-transparent border-b border-gray-700 text-white px-2 py-3 focus:outline-none focus:border-gold-500 transition-colors peer" placeholder=" " required></textarea>
+                        <label class="absolute right-2 top-3 text-gray-500 text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-gold-500 peer-not-placeholder-shown:-top-4 peer-not-placeholder-shown:text-xs">رسالتك</label>
+                    </div>
+
+                    <div class="text-center mt-10">
+                        <button type="submit" class="px-10 py-4 bg-gold-500 text-black font-bold uppercase tracking-wider hover:bg-white transition-all duration-300 w-full md:w-auto">
+                            إرسال الرسالة
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-center md:text-right gap-4">
+                    <div>
+                        <p class="text-gray-400 text-sm"><i class="fas fa-envelope text-gold-500 ml-2"></i> contact@alaa-alsalwi.com</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 text-sm"><i class="fas fa-map-marker-alt text-gold-500 ml-2"></i> صنعاء، اليمن</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm">
+                &copy; 2024 جميع الحقوق محفوظة | تم التصميم بواسطة <span class="text-gold-500">علاء الصلوي</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Hide menu when clicking a link
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer for Fade-in Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
